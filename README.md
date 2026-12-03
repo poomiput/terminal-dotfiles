@@ -14,7 +14,11 @@
 ```sh
 brew install --cask ghostty font-jetbrains-mono-nerd-font
 brew install starship
-echo 'eval "$(starship init zsh)"' >> ~/.zshrc
+
+# เปิด Starship ใน shell ที่ใช้ (เลือกบรรทัดเดียว)
+echo 'eval "$(starship init bash)"' >> ~/.bash_profile   # bash บน macOS
+echo 'eval "$(starship init bash)"' >> ~/.bashrc         # bash บน Linux
+echo 'eval "$(starship init zsh)"'  >> ~/.zshrc          # zsh
 
 git clone --recursive https://github.com/poomiput/terminal-dotfiles.git
 cd terminal-dotfiles && ./install.sh
