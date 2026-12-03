@@ -16,7 +16,7 @@ brew install --cask ghostty font-jetbrains-mono-nerd-font
 brew install starship
 echo 'eval "$(starship init zsh)"' >> ~/.zshrc
 
-git clone --recursive git@github.com:poomiput/terminal-dotfiles.git
+git clone --recursive https://github.com/poomiput/terminal-dotfiles.git
 cd terminal-dotfiles && ./install.sh
 ```
 
