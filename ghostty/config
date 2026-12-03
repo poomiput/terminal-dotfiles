@@ -1,0 +1,36 @@
+# ── สี ─────────────────────────────────────────────────────────────
+# โทน pastel บนพื้นเข้ม ลองตัวอื่นได้โดยเปลี่ยนบรรทัดนี้ แล้วกด ⌘⇧, เพื่อโหลดใหม่:
+#   Catppuccin Macchiato / Catppuccin Frappe (พื้นสว่างขึ้นทีละขั้น)
+#   Rose Pine / Rose Pine Moon (ชมพู-ม่วงหม่น)   Everforest Dark Med (เขียวนวล)
+# ดูทั้งหมดพร้อมตัวอย่าง: ghostty +list-themes     ธีมเดิมคือ: arthur
+theme = Catppuccin Mocha
+# พื้นหลังแบบเดิมก่อนเปลี่ยนธีม (สีพื้นของธีม arthur) สีตัวหนังสือยังเป็น pastel ของ Catppuccin
+background = #1c1c1c
+# กันสีข้อความจางจนกลืนกับพื้นหลังโปร่ง
+minimum-contrast = 1.1
+
+# ── ตัวหนังสือ ─────────────────────────────────────────────────────
+# JetBrains Mono แบบ Nerd Font (ไอคอนครบในตัว) ตัวอื่นที่ลงไว้: IosevkaTerm Nerd Font Mono, Maple Mono NF,
+# CommitMono Nerd Font Mono, GeistMono Nerd Font Mono
+font-family = JetBrainsMono Nerd Font
+font-size = 18
+
+# ── หน้าต่าง ───────────────────────────────────────────────────────
+background-opacity = 0.9
+background-blur = 10
+#background-opacity-cells = true
+window-decoration = true
+# เว้นขอบไม่ให้ตัวหนังสือชิดขอบหน้าต่าง และให้ขอบเป็นสีเดียวกับพื้นหลัง
+window-padding-x = 12
+window-padding-y = 8
+window-padding-balance = true
+window-padding-color = extend
+# split ที่ไม่ได้โฟกัสจางลงเล็กน้อย ดูออกว่ากำลังพิมพ์ที่ไหน
+unfocused-split-opacity = 0.8
+
+# ── Cursor ─────────────────────────────────────────────────────────
+# Cursor ลื่นแบบ "warp" (Neovide-like) — sahaj-b/ghostty-cursor-shaders
+# ตัวอื่นใน shaders/ghostty/: cursor_sweep, cursor_tail, ripple_cursor, sonic_boom_cursor, ...
+custom-shader = shaders/ghostty/cursor_warp.glsl
+# always = cursor ยังเคลื่อนไหวแม้หน้าต่างไม่ได้โฟกัส
+custom-shader-animation = always

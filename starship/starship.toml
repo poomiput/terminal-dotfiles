@@ -1,0 +1,279 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Two lines. Line 1: where am I and what state is the repo in (left),
+# what toolchain and how the last command went (right). Line 2: just the cursor.
+# Colours are Catppuccin Mocha, matching Ghostty and SidePanel.
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_metrics\
+$git_status\
+$fill\
+$c\
+$cpp\
+$rust\
+$golang\
+$zig\
+$python\
+$lua\
+$nodejs\
+$bun\
+$deno\
+$java\
+$kotlin\
+$swift\
+$dart\
+$php\
+$ruby\
+$haskell\
+$aws\
+$docker_context\
+$sudo\
+$jobs\
+$status\
+$cmd_duration\
+$time\
+$line_break\
+$character"""
+
+add_newline = true
+palette = 'catppuccin_mocha'
+continuation_prompt = '[∙ ](gray)'
+command_timeout = 800
+
+# ── Where ────────────────────────────────────────────────────────────
+
+[username]
+# Only over SSH or as root, so a remote or root shell is never mistaken for a local one.
+style_user = 'bold mauve'
+style_root = 'bold red'
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = true
+ssh_symbol = ' '
+style = 'bold mauve'
+format = '[@$hostname $ssh_symbol]($style)'
+
+[directory]
+# Inside a repository the repo's name stands out and the path leading to it fades.
+style = 'pink'
+repo_root_style = 'bold pink'
+before_repo_root_style = 'gray'
+read_only = ' 󰌾'
+read_only_style = 'red'
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = false
+format = '[$path]($style)[$read_only]($read_only_style) '
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) '
+
+[directory.substitutions]
+'Documents' = '󰈙'
+'Downloads' = ' '
+'Music' = ' '
+'Pictures' = ' '
+
+# ── Git ──────────────────────────────────────────────────────────────
+
+[git_branch]
+symbol = ' '
+style = 'mauve'
+truncation_length = 28
+truncation_symbol = '…'
+format = '[$symbol$branch(:$remote_branch) ]($style)'
+
+[git_commit]
+# Detached HEAD: show the commit (and tag) instead of leaving the branch slot unclear.
+commit_hash_length = 7
+tag_disabled = false
+tag_symbol = '  '
+style = 'orange'
+format = '[\($hash$tag\) ]($style)'
+
+[git_state]
+# Rebase, merge, cherry-pick or bisect in progress.
+style = 'bold orange'
+format = '[$state( $progress_current/$progress_total) ]($style)'
+
+[git_metrics]
+# Lines added and removed since the last commit.
+disabled = false
+added_style = 'green'
+deleted_style = 'red'
+only_nonzero_diffs = true
+format = '([+$added ]($added_style))([-$deleted ]($deleted_style))'
+
+[git_status]
+# One coloured counter per kind of change.
+format = '([$conflicted$staged$modified$renamed$deleted$untracked$stashed$ahead_behind]($style))'
+style = 'gray'
+conflicted = '[=$count ](bold red)'
+staged = '[●$count ](green)'
+modified = '[✱$count ](yellow)'
+renamed = '[»$count ](yellow)'
+deleted = '[✘$count ](red)'
+untracked = '[?$count ](sky)'
+stashed = '[≡$count ](gray)'
+ahead = '[⇡$count ](teal)'
+behind = '[⇣$count ](orange)'
+diverged = '[⇡$ahead_count⇣$behind_count ](orange)'
+
+[fill]
+symbol = ' '
+
+# ── Toolchain (only shown in a project that uses it) ─────────────────
+
+[c]
+symbol = ' '
+style = 'blue'
+format = '[$symbol($version )]($style)'
+
+[cpp]
+symbol = ' '
+style = 'blue'
+format = '[$symbol($version )]($style)'
+
+[rust]
+symbol = ' '
+style = 'orange'
+format = '[$symbol($version )]($style)'
+
+[golang]
+symbol = ' '
+style = 'sky'
+format = '[$symbol($version )]($style)'
+
+[zig]
+symbol = ' '
+style = 'yellow'
+format = '[$symbol($version )]($style)'
+
+[python]
+symbol = ' '
+style = 'yellow'
+format = '[$symbol($version )(\($virtualenv\) )]($style)'
+
+[lua]
+symbol = ' '
+style = 'blue'
+format = '[$symbol($version )]($style)'
+
+[nodejs]
+symbol = ' '
+style = 'green'
+format = '[$symbol($version )]($style)'
+
+[bun]
+symbol = ' '
+style = 'pink'
+format = '[$symbol($version )]($style)'
+
+[deno]
+symbol = ' '
+style = 'green'
+format = '[$symbol($version )]($style)'
+
+[java]
+symbol = ' '
+style = 'red'
+format = '[$symbol($version )]($style)'
+
+[kotlin]
+symbol = ' '
+style = 'mauve'
+format = '[$symbol($version )]($style)'
+
+[swift]
+symbol = ' '
+style = 'orange'
+format = '[$symbol($version )]($style)'
+
+[dart]
+symbol = ' '
+style = 'sky'
+format = '[$symbol($version )]($style)'
+
+[php]
+symbol = ' '
+style = 'mauve'
+format = '[$symbol($version )]($style)'
+
+[ruby]
+symbol = ' '
+style = 'red'
+format = '[$symbol($version )]($style)'
+
+[haskell]
+symbol = ' '
+style = 'mauve'
+format = '[$symbol($version )]($style)'
+
+[aws]
+symbol = ' '
+style = 'yellow'
+format = '[$symbol($profile )(\[$duration\] )]($style)'
+
+[docker_context]
+symbol = ' '
+style = 'sky'
+format = '[$symbol$context ]($style)'
+
+# ── How the last command went ────────────────────────────────────────
+
+[sudo]
+# A reminder that sudo will not ask for a password right now.
+disabled = false
+symbol = 'sudo '
+style = 'bold red'
+format = '[$symbol]($style)'
+
+[jobs]
+symbol = ' '
+style = 'orange'
+number_threshold = 1
+format = '[$symbol$number ]($style)'
+
+[status]
+# Exit code and what it means, only after a failure.
+disabled = false
+style = 'bold red'
+symbol = '✘ '
+map_symbol = false
+format = '[$symbol$status( $common_meaning)( $signal_name) ]($style)'
+
+[cmd_duration]
+min_time = 2000
+style = 'yellow'
+format = '[$duration ]($style)'
+
+[time]
+# When this prompt appeared: makes it possible to tell how old output in the scrollback is.
+disabled = false
+time_format = '%H:%M'
+style = 'gray'
+format = '[$time]($style)'
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+vimcmd_symbol = '[❮](bold mauve)'
+
+# ── Colours ──────────────────────────────────────────────────────────
+
+[palettes.catppuccin_mocha]
+pink = '#f5c2e7'
+mauve = '#cba6f7'
+red = '#f38ba8'
+orange = '#fab387'
+yellow = '#f9e2af'
+green = '#a6e3a1'
+teal = '#94e2d5'
+sky = '#89dceb'
+blue = '#89b4fa'
+white = '#cdd6f4'
+gray = '#7f849c'
